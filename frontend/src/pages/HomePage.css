@@ -1,0 +1,207 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  color: #23272f;
+  background: linear-gradient(120deg, #f8fafc 0%, #f0e7ff 100%);
+  min-height: 100vh;
+  letter-spacing: 0.01em;
+}
+
+/* Navbar */
+.header {
+  background: linear-gradient(90deg, #ffecd2 0%, #fcb69f 100%);
+  padding: 20px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e5e7eb;
+  box-shadow: 0 2px 12px 0 rgba(252,182,159,0.08);
+}
+
+.logo {
+  color: #a259f7;
+  font-weight: 800;
+  font-size: 2.2rem;
+  letter-spacing: 0.03em;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  text-shadow: 0 2px 12px #fcb69f33;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #23272f;
+  font-weight: 600;
+  font-size: 1.08rem;
+  padding: 10px 18px;
+  border-radius: 10px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  background: #f3e8ff;
+  color: #a259f7;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 110px 20px 60px 20px;
+  background: linear-gradient(120deg, #fcb69f 0%, #a1c4fd 100%);
+}
+
+.limited-overlay-section.hero-bg {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(162,89,247,0.10);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 40px 52px 40px;
+  border: 2px solid #f3e8ff;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  background: linear-gradient(90deg, #a259f7 0%, #fcb69f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  font-family: 'Inter', 'Poppins', sans-serif;
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  margin-bottom: 38px;
+  color: #6d4aff;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.cta-button {
+  background: linear-gradient(90deg, #a259f7 0%, #fcb69f 100%);
+  border: none;
+  color: #fff;
+  padding: 16px 44px;
+  border-radius: 32px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 16px #a259f733;
+  transition: background 0.18s, color 0.18s, transform 0.18s;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+}
+
+.cta-button:hover {
+  background: linear-gradient(90deg, #fcb69f 0%, #a259f7 100%);
+  color: #fff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 24px #a259f744;
+}
+
+/* Features Section */
+.features-section {
+  padding: 70px 20px 48px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2rem;
+  background: linear-gradient(90deg, #a259f7 0%, #fcb69f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 40px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  background: linear-gradient(120deg, #f3e8ff 0%, #fcb69f 100%);
+  border: 2px solid #a259f7;
+  padding: 32px 20px;
+  border-radius: 18px;
+  width: 240px;
+  color: #23272f;
+  font-size: 1.13rem;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: 0 4px 16px #a259f722;
+  margin-bottom: 26px;
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+
+.feature-card:hover {
+  box-shadow: 0 8px 32px #a259f744;
+  transform: translateY(-6px) scale(1.04);
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 60px 20px 44px 20px;
+  text-align: center;
+}
+
+.faq-question {
+  background: linear-gradient(90deg, #a259f7 0%, #fcb69f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: #2563eb;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+  letter-spacing: 0.01em;
+}
+
+.faq-answer {
+  color: #475569;
+  margin-bottom: 18px;
+  font-size: 1rem;
+}
+
+/* Footer */
+.footer {
+  background: #fff;
+  color: #232323;
+  text-align: center;
+  padding: 18px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 -2px 8px 0 #e5e7eb;
+}
+
+/* Hero Background (no image in CSS, only structure) */
+.hero-bg {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.hero-bg > * {
+  position: relative;
+  z-index: 1;
+}

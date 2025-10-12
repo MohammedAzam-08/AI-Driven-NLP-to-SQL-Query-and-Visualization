@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connect Database - DataQuery AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/github-theme.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .db-connect {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      overflow: hidden;
+    }
+
+    .connect-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 900px;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow-y: auto;
+      animation: fadeInUp 0.6s ease-out;
+      backdrop-filter: blur(10px);
+    }
+
+    .connect-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-secondary);
+    }
+
+    .connect-box h2 {
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .help-text {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+
+
+    /* Horizontal Form Row */
+    .form-row-horizontal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .form-row-horizontal .form-group {
+      flex: 1 1 200px; /* grow, shrink, min-width */
+      min-width: 150px;
+      text-align: left;
+    }
+
+    .form-row-horizontal .button-group {
+      flex: 0 0 auto;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-primary);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all var(--transition-fast);
+      box-sizing: border-box;
+      font-weight: 500;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.15);
+      background: var(--bg-primary);
+      transform: translateY(-1px);
+    }
+
+    .form-group input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .connect-box button {
+      padding: 0.75rem 2rem;
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+      width: 150px;
+    }
+
+    .connect-box button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .connect-box button:hover::before {
+      left: 100%;
+    }
+
+    .connect-box button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .connect-box button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .back-link {
+      color: var(--text-accent);
+      text-decoration: none;
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+
+    .back-link:hover {
+      color: var(--text-primary);
+      transform: translateX(-4px);
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .status-success {
+      background: rgba(63, 185, 80, 0.1);
+      color: var(--text-success);
+      border: 1px solid rgba(63, 185, 80, 0.2);
+    }
+
+    .status-error {
+      background: rgba(248, 81, 73, 0.1);
+      color: var(--text-danger);
+      border: 1px solid rgba(248, 81, 73, 0.2);
+    }
+
+    .status-warning {
+      background: rgba(210, 153, 34, 0.1);
+      color: var(--text-warning);
+      border: 1px solid rgba(210, 153, 34, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .form-row-horizontal {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .form-row-horizontal .form-group {
+        flex: 1 1 100%;
+      }
+      .connect-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="db-connect">
+    <form class="connect-box" method="POST" action="/connect-db">
+      <h2>Connect to MySQL Database</h2>
+      <p class="help-text">Enter your MySQL server credentials to get started with AI-powered queries</p>
+
+
+      <div class="form-row-horizontal">
+        <div class="form-group">
+          <label for="host">Host Address</label>
+          <input type="text" name="host" id="host" placeholder="localhost" value="{{ request.form.get('host', 'localhost') }}" required />
+        </div>
+
+        <div class="form-group">
+          <label for="port">Port Number</label>
+          <input type="number" name="port" id="port" placeholder="3306" value="{{ request.form.get('port', '3306') }}" required />
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" name="username" id="username" placeholder="root" value="{{ request.form.get('username', '') }}" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password" placeholder="Enter your password" required />
+        </div>
+
+        <div class="form-group button-group">
+          <button type="submit" id="connectBtn">Connect</button>
+        </div>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="status-indicator status-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <a href="/" class="back-link">
+        <span>←</span> Back to Home
+      </a>
+    </form>
+  </div>
+
+  <script>
+    // Add loading state to button
+    document.querySelector('form').addEventListener('submit', function() {
+      const btn = document.getElementById('connectBtn');
+      btn.disabled = true;
+      btn.innerHTML = 'Connecting...';
+    });
+  </script>
+</body>
+</html>
