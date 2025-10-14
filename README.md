@@ -1,78 +1,53 @@
-# 🚀 AI-Driven NLP to SQL Query and Visualization
+# AI-Driven NLP to SQL Query and Visualization
 
-> **Transform natural language into SQL queries with AI-powered database interactions**
+This project implements an AI-powered system that converts natural language queries into SQL statements and visualizes the results. The system allows users to interact with databases without needing to write SQL queries manually.
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
-[![React](https://img.shields.io/badge/React-18.0+-61DAFB.svg)](https://reactjs.org)
-[![Flask](https://img.shields.io/badge/Flask-2.0+-green.svg)](https://flask.palletsprojects.com)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://docker.com)
+## Features
+- 📝 Converts natural language to SQL queries using **Google Gemini AI**
+- 📊 Visualizes query results with interactive charts  
+- 🔐 Admin panel for managing configurations and viewing analytics  
+- 🗄️ **Dynamic Database Connection** - Connect to any MySQL server
+- 🎯 **Database Selection** - Choose from available databases
+- 🧠 **Smart Schema Recognition** - Automatically detects database structure and relationships
+- � **API Key Management** - Easy Gemini API key configuration
+- �️ Built with Flask, MySQL, Google Gemini AI, and modern front-end libraries
 
-An intelligent web application that converts natural language queries into SQL statements using Google Gemini AI, executes them against MySQL databases, and presents results through interactive visualizations.
+## Planned Features (Upcoming)
+- Dynamic SQL generation with support for complex queries  
+- Data visualization with different chart types (bar, pie, line)  
+- Secure user authentication and role-based access    
+- Error handling and query optimization suggestions  
+- Responsive UI with improved user experience
 
-## 🌟 Key Features
-
-- 🤖 **AI-Powered**: Google Gemini AI converts natural language to SQL
-- 🗄️ **Multi-Database Support**: Connect to any MySQL server
-- 📊 **Interactive Visualizations**: Dynamic charts and tables
-- 🎯 **Smart Schema Detection**: Automatic database structure recognition  
-- 🔐 **Admin Dashboard**: User management and system monitoring
-- 🐳 **Docker Ready**: One-command deployment
-- 🔒 **Secure**: Session management and input validation
-- 📱 **Responsive**: Modern React frontend
-
-## 🏗️ Architecture
-
-```
-AI-Driven-NLP-to-SQL-Query-and-visualization/
-├── 🖥️  backend/                 # Flask API Backend
-│   ├── 🛣️  api/                # REST API endpoints
-│   ├── ⚙️  core/               # Business logic & AI integration
-│   ├── 📊 models/              # Data models & schemas
-│   ├── 🔧 utils/               # Utilities & helpers
-│   ├── 🎨 templates/           # Jinja2 templates  
-│   ├── 📁 static/              # Static assets
-│   └── 🧪 tests/               # Backend tests
-├── 🌐 frontend/                # React Frontend
-│   ├── 🎯 components/          # Reusable UI components
-│   ├── 📄 pages/               # Page-level components
-│   ├── 🔗 services/            # API communication layer
-│   ├── 🎣 hooks/               # Custom React hooks
-│   └── 🌍 context/             # Global state management
-├── 🗃️  database/               # SQL files & migrations
-├── 🔧 scripts/                 # Setup & utility scripts
-└── 🐳 docker/                  # Container configurations
-```
-
-## 📋 Prerequisites
-
-Before you begin, ensure you have the following installed:
-
-- **Python 3.8+** - [Download Python](https://python.org)
-- **Node.js 16+** - [Download Node.js](https://nodejs.org) 
-- **MySQL Server** - [Download MySQL](https://dev.mysql.com/downloads/) or use XAMPP
-- **Google Gemini API Key** - [Get API Key](https://makersuite.google.com/app/apikey)
-
-## 🚀 Quick Start
-
-### Option 1: 🐳 Docker (Recommended)
-
+## How to Run
+1. Clone this repository  
+2. Install required dependencies using:
 ```bash
-# 1. Clone the repository
-git clone https://github.com/MohammedAzam-08/AI-Driven-NLP-to-SQL-Query-and-Visualization.git
-cd AI-Driven-NLP-to-SQL-Query-and-Visualization
-
-# 2. Configure environment
-cp .env.example .env
-# Edit .env with your MySQL credentials and Gemini API key
-
-# 3. Start with Docker Compose
-docker-compose up -d
-
-# 🎉 Access the application
-# Frontend: http://localhost:3000
-# Backend API: http://localhost:5000
-# PhpMyAdmin: http://localhost:8080
+pip install -r requirements.txt
 ```
+3. Run the Flask app:
+```bash
+python app.py
+```
+4. Access the application at: `http://localhost:5000`
+5. **Set API Key**: Click "Set API Key" to configure your Google Gemini API key
+6. **Connect to Database**: Click "Connect Database" to enter your MySQL credentials
+7. **Select Database**: Choose from available databases on your MySQL server
+8. **Start Querying**: Use natural language to query your selected database
+
+## Getting Your Gemini API Key
+1. Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
+2. Sign in with your Google account
+3. Click "Create API Key"
+4. Copy the generated API key
+5. Use the "Set API Key" page in the application to configure it
+
+## Database Connection Flow
+1. **Connect Database** (`/connect-db`): Enter MySQL server credentials (host, port, username, password)
+2. **Select Database** (`/select-db`): Choose from available databases on the connected server
+3. **Query Database**: Use the chat interface to ask questions in natural language
+
+## Admin Login Credentials
 
 ### Option 2: 🔧 Manual Setup
 

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Set Gemini API Key - DataQuery AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/github-theme.css') }}">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .api-key-setup {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .setup-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      padding: 1.5rem;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 80vh;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      overflow-y: auto;
+      backdrop-filter: blur(10px);
+    }
+
+    .setup-box h2 {
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #ccc;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #00aaff;
+    }
+
+    .setup-box button {
+      padding: 15px 30px;
+      width: 100%;
+      background: #00aaff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .setup-box button:hover {
+      background-color: #007acc;
+    }
+
+    .setup-box button:disabled {
+      background: #666;
+      cursor: not-allowed;
+    }
+
+    #testBtn {
+      background: linear-gradient(to right, #ff6b35, #f7931e);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    #testBtn:hover:not(:disabled) {
+      background: linear-gradient(to right, #f7931e, #ff6b35);
+    }
+
+    #testBtn:disabled {
+      background: #666;
+      cursor: not-allowed;
+    }
+
+    .error {
+      color: #ff4444;
+      margin-top: 15px;
+      padding: 10px;
+      background: rgba(255, 68, 68, 0.1);
+      border-radius: 5px;
+    }
+
+    .success {
+      color: #44ff44;
+      margin-top: 15px;
+      padding: 10px;
+      background: rgba(68, 255, 68, 0.1);
+      border-radius: 5px;
+    }
+
+    .back-link {
+      color: #00aaff;
+      text-decoration: none;
+      margin-top: 20px;
+      display: inline-block;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .help-text {
+      color: #888;
+      font-size: 14px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .status-configured {
+      background-color: #44ff44;
+    }
+
+    .status-not-configured {
+      background-color: #ff4444;
+    }
+
+    @media (max-width: 768px) {
+      .api-key-setup {
+        padding: 1rem;
+      }
+      
+      .setup-box {
+        padding: 1.5rem;
+        max-width: 100%;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">DataQuery AI</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/connect-db">Connect Database</a></li>
+          <li><a href="/admin">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="api-key-setup">
+    <div class="setup-box">
+      <h2>Configure Gemini API Key</h2>
+      <p class="help-text">
+        <strong>Status:</strong> <span id="apiStatus"></span><br><br>
+        To use the AI-powered SQL generation, you need to set up your Google Gemini API key.<br><br>
+        <strong>How to get your API key:</strong><br>
+        1. Go to <a href="https://makersuite.google.com/app/apikey" target="_blank" style="color: #00aaff;">Google AI Studio</a><br>
+        2. Sign in with your Google account<br>
+        3. Click "Create API Key"<br>
+        4. Copy the generated API key and paste it below
+      </p>
+      
+      <form id="apiKeyForm">
+        <div class="form-group full-width">
+          <label for="apiKey">Gemini API Key</label>
+          <input type="password" name="apiKey" id="apiKey" placeholder="Enter your Gemini API key" required />
+        </div>
+
+        <div class="form-row">
+          <button type="submit" id="submitBtn">Set API Key</button>
+          <button type="button" id="testBtn" onclick="testGemini()">Test Gemini API</button>
+        </div>
+      </form>
+
+      <div id="message"></div>
+
+      <a href="/" class="back-link">← Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    // Check API key status on page load
+    async function checkApiStatus() {
+      try {
+        const response = await fetch('/api-key-status');
+        const data = await response.json();
+        
+        const statusElement = document.getElementById('apiStatus');
+        if (data.configured) {
+          statusElement.innerHTML = '<span class="status-indicator status-configured"></span>Configured';
+          document.getElementById('apiKey').placeholder = 'API key is already configured';
+        } else {
+          statusElement.innerHTML = '<span class="status-indicator status-not-configured"></span>Not Configured';
+        }
+      } catch (error) {
+        console.error('Error checking API status:', error);
+      }
+    }
+
+    // Handle form submission
+    document.getElementById('apiKeyForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const apiKey = document.getElementById('apiKey').value;
+      const submitBtn = document.getElementById('submitBtn');
+      const messageDiv = document.getElementById('message');
+      
+      if (!apiKey.trim()) {
+        showMessage('Please enter your API key', 'error');
+        return;
+      }
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Setting API Key...';
+      
+      try {
+        const response = await fetch('/set-gemini-key', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ api_key: apiKey })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          showMessage(data.message, 'success');
+          document.getElementById('apiKey').value = '';
+          checkApiStatus(); // Refresh status
+        } else {
+          showMessage(data.message, 'error');
+        }
+      } catch (error) {
+        showMessage('Error setting API key: ' + error.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Set API Key';
+      }
+    });
+    
+    function showMessage(message, type) {
+      const messageDiv = document.getElementById('message');
+      messageDiv.innerHTML = `<div class="${type}">${message}</div>`;
+    }
+    
+    // Test Gemini API
+    async function testGemini() {
+      const testBtn = document.getElementById('testBtn');
+      const originalText = testBtn.textContent;
+      
+      testBtn.disabled = true;
+      testBtn.textContent = 'Testing...';
+      
+      try {
+        const response = await fetch('/test-gemini');
+        const data = await response.json();
+        
+        if (data.success) {
+          showMessage(`✅ ${data.message}<br><br><strong>Test Response:</strong><br><code>${data.test_response}</code>`, 'success');
+        } else {
+          showMessage(`❌ ${data.message}`, 'error');
+        }
+      } catch (error) {
+        showMessage(`❌ Error testing Gemini API: ${error.message}`, 'error');
+      } finally {
+        testBtn.disabled = false;
+        testBtn.textContent = originalText;
+      }
+    }
+    
+    // Check status on page load
+    checkApiStatus();
+  </script>
+
+</body>
+</html>
