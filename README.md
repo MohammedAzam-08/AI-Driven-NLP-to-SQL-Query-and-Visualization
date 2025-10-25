@@ -1,4 +1,4 @@
-# AI-Driven NLP to SQL Query and Visualization
+# AI-Driven NLP to SQL Query and Visualization(DataQuery AI)
 
 This project implements an AI-powered system that converts natural language queries into SQL statements and visualizes the results. The system allows users to interact with databases without needing to write SQL queries manually.
 
